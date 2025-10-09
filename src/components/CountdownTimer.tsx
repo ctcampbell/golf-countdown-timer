@@ -18,13 +18,12 @@ function CountdownTimer() {
     const urlParams = new URLSearchParams(window.location.search)
     const datetimeParam = urlParams.get('datetime')
 
-    if (!datetimeParam) {
-      setError('No datetime parameter provided. Please add ?datetime=YYYY-MM-DDTHH:MM:SS to the URL.')
-      return
-    }
+    // Default to "23rd October 2025 12:00PM" if no parameter provided
+    const defaultDatetime = '2025-10-23T12:00:00'
+    const dateToUse = datetimeParam || defaultDatetime
 
     try {
-      const parsedDate = new Date(datetimeParam)
+      const parsedDate = new Date(dateToUse)
       if (isNaN(parsedDate.getTime())) {
         throw new Error('Invalid date format')
       }
