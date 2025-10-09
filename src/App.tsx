@@ -1,5 +1,7 @@
+import CountdownTimer from './components/CountdownTimer'
+
 function App() {
-    return <div></div>
+    return <CountdownTimer />
 }
 
 export default App
